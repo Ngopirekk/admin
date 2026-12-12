@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%22122 87 1064 1038%22%3E%3Crect x=%22122%22 y=%2287%22 width=%221064%22 height=%221038%22 rx=%22240%22 fill=%22%231684FF%22/%3E%3Cpath d=%22M653 343 1052 529 649 710 252 527Z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M397 637 443 657V745C443 805 540 853 645 853S850 805 850 745V657L896 637V745C896 840 780 897 645 897S397 840 397 745Z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M938 578 984 560V676H938Z%22 fill=%22%23fff%22/%3E%3Ccircle cx=%22962%22 cy=%22708%22 r=%2240%22 fill=%22%23fff%22/%3E%3Cpath d=%22M938 738H984L1003 840H918Z%22 fill=%22%23fff%22/%3E%3C/svg%3E">
+    <title>EduService Admin Command Center</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body style="margin:0">
+
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <defs>
+            <symbol id="grid" viewBox="0 0 24 24">
+                <rect x="4" y="4" width="6.5" height="6.5" rx="1" />
+                <rect x="13.5" y="4" width="6.5" height="6.5" rx="1" />
+                <rect x="4" y="13.5" width="6.5" height="6.5" rx="1" />
+                <rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1" />
+            </symbol>
+            <symbol id="users" viewBox="0 0 24 24">
+                <circle cx="9" cy="8" r="3.2" />
+                <path d="M3 19c.4-3 2.8-4.8 6-4.8s5.6 1.8 6 4.8H3Z" />
+                <circle cx="17" cy="9" r="2.4" />
+                <path d="M17 14.2c2.2 0 3.7 1.2 4 3.3" />
+            </symbol>
+            <symbol id="badge" viewBox="0 0 24 24">
+                <rect x="4" y="5" width="16" height="15" rx="2" />
+                <path d="M9 5V3.5h6V5" />
+                <circle cx="12" cy="11" r="2" />
+                <path d="M8.5 17c.4-1.5 1.6-2.2 3.5-2.2s3.1.7 3.5 2.2" />
+            </symbol>
+            <symbol id="mega" viewBox="0 0 24 24">
+                <path d="M4 10v4h3l7 4V6L7 10H4Z" />
+                <path d="M17.5 9.5a3.5 3.5 0 0 1 0 5M7 14l1 5h2.5l-1-4.5" />
+            </symbol>
+            <symbol id="book" viewBox="0 0 24 24">
+                <path d="M3 5.5c3-.8 6-.5 9 1.5 3-2 6-2.3 9-1.5V18c-3-.8-6-.5-9 1.5C9 17.5 6 17.2 3 18V5.5Z" />
+                <path d="M12 7v12.5" />
+            </symbol>
+            <symbol id="clip" viewBox="0 0 24 24">
+                <rect x="5" y="4.5" width="14" height="16" rx="2" />
+                <path d="M9 4.5V3.5h6v1M8.5 10h7M8.5 13.5h7M8.5 17h4" />
+            </symbol>
+            <symbol id="wallet" viewBox="0 0 24 24">
+                <rect x="4" y="5" width="16" height="14" rx="2" />
+                <path d="M4 9h16" />
+                <rect x="12" y="12" width="5" height="4" rx="1" />
+            </symbol>
+            <symbol id="gavel" viewBox="0 0 24 24">
+                <path d="m13 4 5 5-3 3-5-5 3-3ZM11 9 4.5 15.5M3 20h9M10 16l3 3" />
+                <path d="M3 3l18 18" stroke-width="1.4" />
+            </symbol>
+            <symbol id="star" viewBox="0 0 24 24">
+                <path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.8 6.8 19.6l1-5.8L3.5 9.7l5.9-.9L12 3.5Z" />
+                <path d="M3 21 6 18" stroke-width="1.4" />
+            </symbol>
+            <symbol id="chart" viewBox="0 0 24 24">
+                <path d="m3 17 5-5 4 3 6-7" />
+                <path d="M15 8h3.5v3.5M3 21h18" />
+                <circle cx="8" cy="12" r=".8" />
+            </symbol>
+            <symbol id="cal" viewBox="0 0 24 24">
+                <rect x="4" y="5.5" width="16" height="14.5" rx="2" />
+                <path d="M4 10h16M8.5 3.5v4M15.5 3.5v4" />
+            </symbol>
+            <symbol id="search" viewBox="0 0 24 24">
+                <circle cx="11" cy="11" r="6.5" />
+                <path d="m16 16 4.5 4.5" />
+            </symbol>
+            <symbol id="bell" viewBox="0 0 24 24">
+                <path d="M6 17V11a6 6 0 0 1 12 0v6l1.5 2h-15L6 17ZM10 21h4" />
+            </symbol>
+            <symbol id="user" viewBox="0 0 24 24">
+                <circle cx="12" cy="8" r="3.5" />
+                <path d="M5 20c.5-3.4 3.3-5.5 7-5.5s6.5 2.1 7 5.5H5Z" />
+            </symbol>
+            <symbol id="logout" viewBox="0 0 24 24">
+                <path d="M10 4.5H6.5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2H10M14.5 8l4 4-4 4M18.5 12H9.5" />
+            </symbol>
+            <symbol id="cash" viewBox="0 0 24 24">
+                <rect x="3" y="7" width="18" height="11" rx="2" />
+                <circle cx="12" cy="12.5" r="2.5" />
+                <path d="M6.5 10.5v4M17.5 10.5v4" />
+            </symbol>
+            <symbol id="task" viewBox="0 0 24 24">
+                <rect x="5" y="4.5" width="14" height="16" rx="2" />
+                <path d="M9 4.5V3.5h6v1M9 13l2.2 2.2L15.5 11" />
+            </symbol>
+            <symbol id="adduser" viewBox="0 0 24 24">
+                <circle cx="9.5" cy="8.5" r="3.2" />
+                <path d="M3.5 19c.4-3 2.8-4.8 6-4.8 2 0 3.6.7 4.6 2M18 9v6M15 12h6" />
+            </symbol>
+            <symbol id="lock" viewBox="0 0 24 24">
+                <rect x="5.5" y="10.5" width="13" height="9.5" rx="2" />
+                <path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" />
+            </symbol>
+            <symbol id="warn" viewBox="0 0 24 24">
+                <path d="M12 4 3 19.5h18L12 4Z" />
+                <path d="M12 10v4.5M12 17v.2" />
+            </symbol>
+            <symbol id="trend" viewBox="0 0 24 24">
+                <path d="m2.5 16 5-5 3.5 3L16 8.5M13 8.5h3.5V12" />
+            </symbol>
+            <symbol id="chev" viewBox="0 0 24 24">
+                <path d="m9 6 6 6-6 6" />
+            </symbol>
+
+            <symbol id="sliders" viewBox="0 0 24 24">
+                <path d="M4 7h9M17 7h3M4 17h3M11 17h9" />
+                <circle cx="15" cy="7" r="2" />
+                <circle cx="9" cy="17" r="2" />
+            </symbol>
+            <symbol id="download" viewBox="0 0 24 24">
+                <path d="M12 4v11M7.5 11 12 15.5 16.5 11M5 20h14" />
+            </symbol>
+            <symbol id="cap" viewBox="0 0 24 24">
+                <path d="M12 5 2.5 9.5 12 14l9.5-4.5L12 5Z" />
+                <path d="M6.5 12v4.5c0 1.2 2.5 2.5 5.5 2.5s5.5-1.3 5.5-2.5V12M21.5 9.5V15" />
+            </symbol>
+            <symbol id="building" viewBox="0 0 24 24">
+                <rect x="5" y="3.5" width="10" height="17" rx="1" />
+                <path d="M15 9h4v11.5h-4M8.5 7.5h3M8.5 11h3M8.5 14.5h3" />
+            </symbol>
+            <symbol id="idcard" viewBox="0 0 24 24">
+                <rect x="4" y="4.5" width="16" height="15" rx="2" />
+                <circle cx="12" cy="10.5" r="2.2" />
+                <path d="M8 17c.4-1.6 1.8-2.4 4-2.4s3.6.8 4 2.4" />
+            </symbol>
+            <symbol id="refresh" viewBox="0 0 24 24">
+                <path d="M20 12a8 8 0 1 1-2.6-5.9M20 4v4.5h-4.5" />
+            </symbol>
+            <symbol id="close" viewBox="0 0 24 24">
+                <path d="m6 6 12 12M18 6 6 18" />
+            </symbol>
+            <symbol id="sort" viewBox="0 0 24 24">
+                <path d="M4 7h16M4 12h11M4 17h6" />
+            </symbol>
+            <symbol id="verified" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="8.5" />
+                <path d="m8.5 12.2 2.4 2.4 4.6-5" />
+            </symbol>
+            <symbol id="vbadge" viewBox="0 0 24 24">
+                <rect x="4" y="5" width="16" height="14" rx="2" />
+                <path d="m8.5 12 2.5 2.5 4.5-5" />
+            </symbol>
+            <symbol id="briefcase" viewBox="0 0 24 24">
+                <rect x="3.5" y="7.5" width="17" height="12" rx="2" />
+                <path d="M9 7.5V5.5h6v2M3.5 13h17" />
+            </symbol>
+            <symbol id="flask" viewBox="0 0 24 24">
+                <path d="M9.5 4h5M10.5 4v5.5L5.5 18a1.5 1.5 0 0 0 1.3 2.2h10.4a1.5 1.5 0 0 0 1.3-2.2l-5-8.5V4M8 15h8" />
+            </symbol>
+            <symbol id="history" viewBox="0 0 24 24">
+                <path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v4.5h4.5M12 8v4.5l3 1.5" />
+            </symbol>
+            <symbol id="docshield" viewBox="0 0 24 24">
+                <rect x="5" y="4" width="14" height="16" rx="2" />
+                <path d="M8.5 9h7M8.5 12.5h7M8.5 16h4" />
+            </symbol>
+            <symbol id="clock" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="8.5" />
+                <path d="M12 7.5V12l3 2" />
+            </symbol>
+
+            <symbol id="donut" viewBox="0 0 24 24">
+                <path d="M12 4a8 8 0 1 0 8 8" />
+                <path d="M12 4a8 8 0 0 1 8 8" opacity=".35" />
+            </symbol>
+            <symbol id="timer" viewBox="0 0 24 24">
+                <circle cx="12" cy="13.5" r="7" />
+                <path d="M12 10v3.5l2 1.5M10 3.5h4" />
+            </symbol>
+            <symbol id="viewlist" viewBox="0 0 24 24">
+                <rect x="4" y="5" width="16" height="6" rx="1.5" />
+                <rect x="4" y="13.5" width="16" height="5.5" rx="1.5" />
+            </symbol>
+            <symbol id="viewcols" viewBox="0 0 24 24">
+                <rect x="4" y="4.5" width="7" height="15" rx="1.5" />
+                <rect x="13" y="4.5" width="7" height="15" rx="1.5" />
+            </symbol>
+            <symbol id="chat" viewBox="0 0 24 24">
+                <path d="M5 5.5h14v10H11l-4 3.5v-3.5H5v-10Z" />
+                <path d="M8.5 9h7M8.5 12h4.5" />
+            </symbol>
+            <symbol id="arrowr" viewBox="0 0 24 24">
+                <path d="M5 12h14M13 6l6 6-6 6" />
+            </symbol>
+
+            <symbol id="cursor" viewBox="0 0 24 24">
+                <path d="M9 9l9 3.5-3.8 1.5L12.5 18 9 9Z" />
+                <path d="M5.2 5.2l1.3 1.3M4.5 11H6M11 4.5V6M16.8 5.2l-1.3 1.3" />
+            </symbol>
+            <symbol id="bag" viewBox="0 0 24 24">
+                <path d="M6 8h12l-1 11.5H7L6 8Z" />
+                <path d="M9 8V6.5a3 3 0 0 1 6 0V8" />
+            </symbol>
+            <symbol id="pie" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="8.5" />
+                <path d="M12 3.5V12H3.5M12 12l6 6" />
+            </symbol>
+            <symbol id="bank" viewBox="0 0 24 24">
+                <path d="M3.5 9.5 12 4l8.5 5.5M5 20h14M6.5 11v6M10.5 11v6M13.5 11v6M17.5 11v6" />
+            </symbol>
+            <symbol id="send" viewBox="0 0 24 24">
+                <path d="m4 4 16 8-16 8 3-8-3-8ZM7 12h13" />
+            </symbol>
+            <symbol id="broadcast" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="2" />
+                <path
+                    d="M7.5 7.5a6.4 6.4 0 0 0 0 9M16.5 7.5a6.4 6.4 0 0 1 0 9M4.7 4.7a10.3 10.3 0 0 0 0 14.6M19.3 4.7a10.3 10.3 0 0 1 0 14.6" />
+            </symbol>
+            <symbol id="share" viewBox="0 0 24 24">
+                <circle cx="6" cy="12" r="2.2" />
+                <circle cx="17" cy="6" r="2.2" />
+                <circle cx="17" cy="18" r="2.2" />
+                <path d="m8 11 7-4M8 13l7 4" />
+            </symbol>
+            <symbol id="award" viewBox="0 0 24 24">
+                <circle cx="12" cy="9.5" r="5" />
+                <path d="M9 14l-1 6 4-2 4 2-1-6" />
+            </symbol>
+            <symbol id="filteroff" viewBox="0 0 24 24">
+                <path d="M4 5h16l-6 7.5V19l-4-2v-4.5L4 5Z" />
+                <path d="M3.5 3.5 20.5 20.5" />
+            </symbol>
+
+            <symbol id="doc" viewBox="0 0 24 24">
+                <path d="M7 3.5h7l4 4V20a.5.5 0 0 1-.5.5h-10A.5.5 0 0 1 7 20V3.5Z" />
+                <path d="M14 3.5V8h4M9.5 12h5M9.5 15.5h5" />
+            </symbol>
+            <symbol id="slides" viewBox="0 0 24 24">
+                <rect x="4" y="4.5" width="16" height="15" rx="2" />
+                <path d="m10.5 9.5 4 2.5-4 2.5v-5Z" />
+            </symbol>
+            <symbol id="translate" viewBox="0 0 24 24">
+                <path d="M4 6h9M8.5 4v2M6 6c.5 3 2.5 5.5 5 6.5M11 6c-.8 3.2-3.5 5.8-6.5 7M12.5 20l4-9 4 9M14 17h5" />
+            </symbol>
+            <symbol id="news" viewBox="0 0 24 24">
+                <rect x="4" y="5" width="16" height="14" rx="2" />
+                <path d="M4 9.5h16M8.5 9.5V19M11.5 13h5M11.5 16h5" />
+            </symbol>
+            <symbol id="alignleft" viewBox="0 0 24 24">
+                <path d="M5 6h14M5 10h14M5 14h9M5 18h12" />
+            </symbol>
+            <symbol id="shapes" viewBox="0 0 24 24">
+                <path d="M8 4 4.5 10h7L8 4Z" />
+                <rect x="13" y="4.5" width="6.5" height="6.5" rx="1" />
+                <circle cx="7.5" cy="16.5" r="3.2" />
+                <rect x="13" y="13.5" width="6.5" height="6" rx="1" />
+            </symbol>
+            <symbol id="bolt" viewBox="0 0 24 24">
+                <path d="M13 3.5 6 13.5h5l-1 7 7-10h-5l1-7Z" />
+            </symbol>
+            <symbol id="percent" viewBox="0 0 24 24">
+                <path d="M18 6 6 18" />
+                <circle cx="7.5" cy="7.5" r="2" />
+                <circle cx="16.5" cy="16.5" r="2" />
+            </symbol>
+            <symbol id="plus" viewBox="0 0 24 24">
+                <path d="M12 5v14M5 12h14" />
+            </symbol>
+            <symbol id="shieldc" viewBox="0 0 24 24">
+                <path d="M12 3 4.5 6v5.5c0 4.6 3.1 8.3 7.5 9.5 4.4-1.2 7.5-4.9 7.5-9.5V6L12 3Z" />
+                <path d="m8.8 12 2.3 2.3 4.2-4.6" />
+            </symbol>
+
+            <symbol id="userwarn" viewBox="0 0 24 24">
+                <circle cx="9.5" cy="8.5" r="3.2" />
+                <path d="M3.5 19c.4-3 2.8-4.8 6-4.8 1.2 0 2.3.3 3.2.8M18 8v4M18 15v.2" />
+            </symbol>
+            <symbol id="edit" viewBox="0 0 24 24">
+                <path d="M5 19l1-4L16.5 4.5l3 3L9 18l-4 1Z" />
+                <path d="M14.5 6.5l3 3" />
+            </symbol>
+            <symbol id="gauge" viewBox="0 0 24 24">
+                <path d="M4.5 16a8 8 0 1 1 15 0" />
+                <path d="m12 13 3.5-4" />
+            </symbol>
+
+            <symbol id="refund" viewBox="0 0 24 24">
+                <rect x="4.5" y="4.5" width="15" height="15" rx="2.5" />
+                <path d="M15.5 12h-7M11 9l-2.5 3 2.5 3" />
+            </symbol>
+            <symbol id="info" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="8.5" />
+                <path d="M12 11v5M12 8v.2" />
+            </symbol>
+
+            <symbol id="pluscircle" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="8.5" />
+                <path d="M12 8v8M8 12h8" />
+            </symbol>
+            <symbol id="smile" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="8.5" />
+                <path d="M8.5 14c.9 1.4 2.1 2 3.5 2s2.6-.6 3.5-2M9 9.5v.2M15 9.5v.2" />
+            </symbol>
+            <symbol id="paperclip" viewBox="0 0 24 24">
+                <path
+                    d="m19 11-7.2 7.2a4.5 4.5 0 0 1-6.4-6.4L13 4.2a3 3 0 0 1 4.2 4.2L9.6 16a1.5 1.5 0 0 1-2.1-2.1l6.6-6.6" />
+            </symbol>
+            <symbol id="checks" viewBox="0 0 24 24">
+                <path d="m3.5 13 3.5 3.5L14 9M10 15l1.5 1.5L20 8" />
+            </symbol>
+
+            <symbol id="table" viewBox="0 0 24 24">
+                <rect x="4" y="5" width="16" height="14" rx="2" />
+                <path d="M4 10h16M10 10v9M4 14.5h16" />
+            </symbol>
+            <symbol id="funnel" viewBox="0 0 24 24">
+                <path d="M4 5h16l-6 7.5V19l-4-2v-4.5L4 5Z" />
+            </symbol>
+            <symbol id="coin" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="8.5" />
+                <circle cx="12" cy="12" r="3.2" />
+            </symbol>
+            <symbol id="receipt" viewBox="0 0 24 24">
+                <path d="M6 3.5h12v17l-3-2-3 2-3-2-3 2v-17Z" />
+                <path d="M9 8h6M9 11.5h6M9 15h3" />
+            </symbol>
+            <symbol id="ext" viewBox="0 0 24 24">
+                <path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" />
+            </symbol>
+            <symbol id="arrowur" viewBox="0 0 24 24">
+                <path d="M7 17 17 7M9 7h8v8" />
+            </symbol>
+
+            <symbol id="trophy" viewBox="0 0 24 24">
+                <path
+                    d="M8 4h8v5a4 4 0 0 1-8 0V4ZM8 6H5v1.5A3 3 0 0 0 8 10.5M16 6h3v1.5a3 3 0 0 1-3 3M12 13v4M8.5 20h7M10 17h4" />
+            </symbol>
+            <symbol id="globe" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="8.5" />
+                <path
+                    d="M3.5 12h17M12 3.5c2.5 2.5 3.5 5.5 3.5 8.5s-1 6-3.5 8.5c-2.5-2.5-3.5-5.5-3.5-8.5s1-6 3.5-8.5Z" />
+            </symbol>
+            <symbol id="pin" viewBox="0 0 24 24">
+                <path d="M9 4h6l-1 5 3 3H7l3-3-1-5ZM12 12v8" />
+            </symbol>
+            <symbol id="reply" viewBox="0 0 24 24">
+                <path d="M10 7 4.5 12 10 17M4.5 12H15a4.5 4.5 0 0 1 4.5 4.5V18" />
+            </symbol>
+            <symbol id="eye" viewBox="0 0 24 24">
+                <path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12Z" />
+                <circle cx="12" cy="12" r="3" />
+            </symbol>
+            <symbol id="camera" viewBox="0 0 24 24">
+                <path d="M4 8h3l1.5-2.5h7L17 8h3v11H4V8Z" />
+                <circle cx="12" cy="13" r="3.5" />
+            </symbol>
+            <symbol id="thumb" viewBox="0 0 24 24">
+                <path
+                    d="M7 11v8H4v-8h3ZM7 11l4-7c1.7 0 2.5 1.2 2 3l-.5 2.5H18a2 2 0 0 1 2 2.4l-1.2 5.6a2 2 0 0 1-2 1.5H7" />
+            </symbol>
+            <symbol id="selbox" viewBox="0 0 24 24">
+                <rect x="5" y="5" width="14" height="14" rx="2" stroke-dasharray="3 2.5" />
+                <rect x="9" y="9" width="6" height="6" rx="1" />
+            </symbol>
+        </defs>
+    </svg>
+
+    <!-- ===== Halaman Login (#login) ===== -->
+    <div id="view-login">
+        <header>
+            <div class="brand">
+                <a class="logo" href="#" aria-label="EduService">
+                    <svg width="28" height="27" viewBox="122 87 1064 1038" aria-hidden="true">
+                        <rect x="122" y="87" width="1064" height="1038" rx="240" fill="#1684FF" />
+                        <path d="M653 343 1052 529 649 710 252 527Z" fill="#fff" />
+                        <path
+                            d="M397 637 443 657V745C443 805 540 853 645 853S850 805 850 745V657L896 637V745C896 840 780 897 645 897S397 840 397 745Z"
+                            fill="#fff" />
+                        <path d="M938 578 984 560V676H938Z" fill="#fff" />
+                        <circle cx="962" cy="708" r="40" fill="#fff" />
+                        <path d="M938 738H984L1003 840H918Z" fill="#fff" />
+                    </svg>
+                    <span class="logo-text"><b>Edu<span>Service</span></b><small>ACADEMIC SOLUTIONS</small></span>
+                </a>
+                <div class="portal"><strong>EduService</strong><span>INTERNAL &amp; PARTNER PORTAL</span></div>
+            </div>
+            <nav>
+                <span class="badge">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 3 4.5 6v5.5c0 4.6 3.1 8.3 7.5 9.5 4.4-1.2 7.5-4.9 7.5-9.5V6L12 3Z" />
+                        <path d="m8.8 12 2.3 2.3 4.2-4.6" />
+                    </svg>
+                    ISO 27001 &amp; SSL 256-Bit Encrypted
+                </span>
+                <a href="#">Roles</a>
+                <a href="#">Help Center</a>
+                <a href="#">Security</a>
+            </nav>
+        </header>
+
+        <main>
+            <section class="card" aria-labelledby="judul">
+                <div class="shield">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0048c7" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path
+                            d="M20 12V6.2a1 1 0 0 0-.7-.95l-7-2.5a1 1 0 0 0-.6 0l-7 2.5a1 1 0 0 0-.7.95V12c0 4.6 3.2 7.4 7.7 8.9" />
+                        <circle cx="17.5" cy="17" r="4" fill="#0048c7" stroke="none" />
+                        <circle cx="17.5" cy="15.9" r=".9" fill="#fff" stroke="none" />
+                        <path d="M15.9 18.9c.3-.8 1-1.1 1.6-1.1s1.3.3 1.6 1.1" stroke="#fff" stroke-width="1.2" />
+                    </svg>
+                </div>
+                <h1 id="judul">Masuk ke Admin Command Center</h1>
+                <p class="lead">Area terbatas tim manajemen dan operasional platform EduService.</p>
+
+                <form id="loginForm" novalidate>
+                    <label for="loginUser">Username / Email Admin</label>
+                    <div class="field">
+                        <span class="lead-icon">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5a5e6c"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <circle cx="12" cy="8" r="3.5" />
+                                <path d="M5 20c.5-3.4 3.3-5.5 7-5.5s6.5 2.1 7 5.5H5Z" />
+                            </svg>
+                        </span>
+                        <input id="loginUser" name="user" type="text" placeholder="admin@eduservice.id atau ADM-XXXX"
+                            autocomplete="off" required>
+                    </div>
+
+                    <label for="pass">Kata Sandi</label>
+                    <div class="field">
+                        <span class="lead-icon">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5a5e6c"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <rect x="5" y="10.5" width="14" height="10" rx="2" />
+                                <path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" />
+                                <circle cx="12" cy="15.5" r="1" fill="#5a5e6c" />
+                            </svg>
+                        </span>
+                        <input id="pass" name="pass" type="password" placeholder="Masukkan kata sandi Anda"
+                            autocomplete="new-password" required>
+                        <button type="button" class="toggle" id="toggle" aria-label="Tampilkan kata sandi">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12Z" />
+                                <circle cx="12" cy="12" r="3" />
+                            </svg>
+                        </button>
+                    </div>
+
+                    <p class="err" id="err" role="alert" hidden></p>
+                    <button class="submit" type="submit">
+                        Masuk ke Command Center
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M5 12h14M13 6l6 6-6 6" />
+                        </svg>
+                    </button>
+                </form>
+
+                <p class="secure">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#006b5f" stroke-width="2.2"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 3 4.5 6v5.5c0 4.6 3.1 8.3 7.5 9.5 4.4-1.2 7.5-4.9 7.5-9.5V6L12 3Z" />
+                        <path d="m8.8 12 2.3 2.3 4.2-4.6" />
+                    </svg>
+                    Sistem terlindungi enkripsi 256-bit &amp; IP Security Log
+                </p>
+            </section>
+        </main>
+
+        <footer>
+            <div class="legal">
+                <span>© 2024 PT EduService Global Akselerasi. Strictly Authorized Access Only.</span>
+                <span class="dot"></span>
+                <span>Penal Code Art. 30 (UU ITE Compliant)</span>
+            </div>
+            <div class="links">
+                <a href="#">Privacy Statement</a>
+                <a href="#">Compliance &amp; Terms</a>
+                <a href="#">SOC 2 Support</a>
+            </div>
+        </footer>
+    </div>
+
+    <!-- ===== Halaman Dashboard (#dashboard) ===== -->
+    <div id="view-dashboard" hidden>
+        <aside>
+            <div class="side-top">
+                <a class="logo" href="#" aria-label="EduService">
+                    <svg width="28" height="27" viewBox="122 87 1064 1038" aria-hidden="true">
+                        <rect x="122" y="87" width="1064" height="1038" rx="240" fill="#1684FF" />
+                        <path d="M653 343 1052 529 649 710 252 527Z" fill="#fff" />
+                        <path
+                            d="M397 637 443 657V745C443 805 540 853 645 853S850 805 850 745V657L896 637V745C896 840 780 897 645 897S397 840 397 745Z"
+                            fill="#fff" />
+                        <path d="M938 578 984 560V676H938Z" fill="#fff" />
+                        <circle cx="962" cy="708" r="40" fill="#fff" />
+                        <path d="M938 738H984L1003 840H918Z" fill="#fff" />
+                    </svg>
+                    <span class="logo-text"><b>Edu<span>Service</span></b><small>ACADEMIC SOLUTIONS</small></span>
+                </a>
+                <div class="ops"><strong>EduService</strong><span>ADMIN OPS</span></div>
+            </div>
+            <div class="nav-label">Navigasi Operasional</div>
+            <nav class="menu">
+                <a href="#dashboard" class="active" data-nav="dashboard"><svg class="i">
+                        <use href="#grid" />
+                    </svg>Ringkasan Utama</a>
+                <a href="#data-user" data-nav="data-user"><svg class="i">
+                        <use href="#users" />
+                    </svg>Data User</a>
+                <a href="#karyawan" data-nav="karyawan"><svg class="i">
+                        <use href="#badge" />
+                    </svg>Data Karyawan Tetap</a>
+                <a href="#mitra" data-nav="mitra"><svg class="i">
+                        <use href="#mega" />
+                    </svg>Data Mitra Influencer</a>
+                <a href="#jasa" data-nav="jasa"><svg class="i">
+                        <use href="#book" />
+                    </svg>Data Jasa &amp; Katalog</a>
+                <a href="#pesanan" data-nav="pesanan"><svg class="i">
+                        <use href="#clip" />
+                    </svg>Data Pesanan &amp; Tugas</a>
+                <a href="#bayar" data-nav="bayar"><svg class="i">
+                        <use href="#wallet" />
+                    </svg>Data Pembayaran &amp; Escrow</a>
+                <a href="#komplain" data-nav="komplain"><svg class="i">
+                        <use href="#gavel" />
+                    </svg>Data Komplain &amp; Sengketa</a>
+                <a href="#testimoni" data-nav="testimoni"><svg class="i">
+                        <use href="#star" />
+                    </svg>Data Testimoni &amp; Rating</a>
+                <a href="#laporan" data-nav="laporan"><svg class="i">
+                        <use href="#chart" />
+                    </svg>Laporan Transaksi</a>
+            </nav>
+            <div class="me">
+                <div class="avatar"><svg class="i" style="width:18px;height:18px">
+                        <use href="#user" />
+                    </svg></div>
+                <div class="who"><b>Super Admin</b><span>admin@eduservice.id</span></div>
+                <button class="out" aria-label="Keluar"><svg class="i">
+                        <use href="#logout" />
+                    </svg></button>
+            </div>
+        </aside>
+
+        <div class="content">
+            <header>
+                <span class="server"><span class="dot"></span>Server Siaga 99.98%</span>
+                <div class="search">
+                    <svg class="i">
+                        <use href="#search" />
+                    </svg>
+                    <input type="search" placeholder="Cari user, pesanan, transaksi..." aria-label="Cari">
+                </div>
+                <div class="spacer"></div>
+                <button class="bell" aria-label="Notifikasi"><svg class="i" style="width:22px;height:22px">
+                        <use href="#bell" />
+                    </svg></button>
+                <div class="admin">
+                    <div class="who"><b>Admin Utama</b><span>Superadministrator</span></div>
+                    <div class="avatar"><svg class="i" style="width:16px;height:16px">
+                            <use href="#user" />
+                        </svg></div>
+                </div>
+            </header>
+
+            <main data-page="dashboard">
+                <div class="eyebrow"><span class="dot"></span>Sistem Operasional Aktif</div>
+                <div class="title-row">
+                    <div>
+                        <h1>Ringkasan Utama</h1>
+                        <p class="sub">Ikhtisar metrik vital platform dan aktivitas prioritas yang memerlukan tindak
+                            lanjut.</p>
+                    </div>
+                    <div class="date"><svg class="i">
+                            <use href="#cal" />
+                        </svg>Sabtu, 3 Oktober 2026</div>
+                </div>
+
+                <div data-live>
+                    <p style="padding:24px;color:#6b6f7e">Memuat data…</p>
+                </div>
+            </main>
+            <main data-page="data-user" hidden>
+                <div class="du-head">
+                    <div class="du-title">
+                        <div class="du-eyebrow">Direktori Pengguna <span class="sep">•</span> <b>User Base 2025</b>
+                        </div>
+                        <h1>Data User</h1>
+                        <p class="sub">Kelola seluruh akun pengguna terdaftar (mahasiswa, profesional, umum, dan
+                            korporat).</p>
+                    </div>
+
+                    <div class="du-actions" data-actions></div>
+                </div>
+
+                <div data-live>
+                    <p style="padding:24px;color:#6b6f7e">Memuat data…</p>
+                </div>
+            </main>
+            <main data-page="karyawan" hidden>
+                <div class="du-head">
+                    <div class="du-title" style="max-width:340px">
+                        <div class="du-eyebrow">Manajemen Internal <span class="sep">/</span> <b>Tim In-House</b></div>
+                        <h1>Data Karyawan Tetap</h1>
+                        <p class="sub">Kelola data staf in-house, konsultan akademik, beban kerja aktif, kapasitas
+                            spesialisasi, dan status kehadiran operasional secara terpusat.</p>
+                    </div>
+
+                    <div class="du-actions" data-actions></div>
+                </div>
+
+                <div data-live>
+                    <p style="padding:24px;color:#6b6f7e">Memuat data…</p>
+                </div>
+            </main>
+            <main data-page="mitra" hidden>
+                <div class="du-head">
+                    <div class="du-title" style="max-width:430px">
+                        <div class="du-eyebrow"><b>Kemitraan &amp; Affiliate</b> <span class="sep">/</span> Kanal
+                            Akuisisi</div>
+                        <h1>Data Mitra Influencer &amp; Affiliate</h1>
+                        <p class="sub">Pantau performa promosi mitra kampus, kode referral, klik link, konversi order,
+                            dan pencairan komisi (fee) secara transparan.</p>
+                    </div>
+
+                    <div class="du-actions" data-actions></div>
+                </div>
+
+                <div data-live>
+                    <p style="padding:24px;color:#6b6f7e">Memuat data…</p>
+                </div>
+            </main>
+            <main data-page="jasa" hidden>
+                <div class="du-head">
+                    <div class="du-title" style="max-width:420px">
+                        <div class="du-eyebrow"><b>Operasional</b> <span class="sep">/</span> Master Layanan</div>
+                        <h1>Data Jasa &amp; Katalog Layanan</h1>
+                        <p class="sub" style="font-weight:500">Kelola katalog tarif dasar, estimasi SLA pengerjaan,
+                            batas kuota antrean harian, dan ketersediaan kategori jasa.</p>
+                    </div>
+
+                    <div class="du-actions" data-actions></div>
+                </div>
+
+                <div data-live>
+                    <p style="padding:24px;color:#6b6f7e">Memuat data…</p>
+                </div>
+            </main>
+            <main data-page="pesanan" hidden>
+                <div class="du-head">
+                    <div class="du-title" style="max-width:480px">
+                        <div class="du-eyebrow">Operasional <span class="sep">/</span> <b>Workflow Pesanan</b></div>
+                        <h1>Data Pesanan &amp; Tugas</h1>
+                        <p class="sub">Pantau status antrean pekerjaan, penugasan staf in-house, batas waktu (deadline
+                            countdown), dan verifikasi hasil pengerjaan secara realtime.</p>
+                    </div>
+
+                    <div class="du-actions" data-actions></div>
+                </div>
+
+                <div data-live>
+                    <p style="padding:24px;color:#6b6f7e">Memuat data…</p>
+                </div>
+            </main>
+            <main data-page="bayar" hidden>
+                <div class="du-head">
+                    <div class="du-title" style="max-width:400px">
+                        <div class="du-eyebrow"><b>Keuangan</b> <span class="sep">/</span> Transaksi &amp; Escrow <em
+                                class="by-sync"><i></i>Ledger Sinkron</em></div>
+                        <h1>Data Pembayaran &amp; Escrow</h1>
+                        <p class="sub">Pantau alur dana masuk klien, metode pembayaran yang terdeteksi otomatis, saldo rekening
+                            penampung (escrow), dan rilis dana otomatis setelah pesanan selesai dan lunas.</p>
+                    </div>
+
+                    <div class="du-actions" data-actions></div>
+                </div>
+
+                <div data-live>
+                    <p style="padding:24px;color:#6b6f7e">Memuat data…</p>
+                </div>
+            </main>
+            <main data-page="komplain" hidden>
+                <div class="du-head">
+                    <div class="du-title" style="max-width:420px">
+                        <div class="du-eyebrow">Layanan Konsumen <span class="sep">›</span> <b>Sengketa &amp;
+                                Arbitrase</b> <em class="kp-alert"><i></i>5 Butuh Intervensi</em></div>
+                        <h1>Data Komplain &amp; Sengketa</h1>
+                        <p class="sub">Investigasi klaim ketidaksesuaian tugas sekolah &amp; kuliah dasar, mediasi
+                            format PPT/Makalah/Terjemahan/Margin, serta kepatuhan batas revisi berbasis konsensus
+                            EduService.</p>
+                    </div>
+
+                    <div class="du-actions" data-actions></div>
+                </div>
+
+                <div data-live>
+                    <p style="padding:24px;color:#6b6f7e">Memuat data…</p>
+                </div>
+            </main>
+            <main data-page="laporan" hidden>
+                <div class="du-head">
+                    <div class="du-title" style="max-width:520px">
+                        <div class="du-eyebrow"><b>Keuangan &amp; Audit</b> <span class="sep">/</span> Laporan Periodik
+                        </div>
+                        <h1>Laporan Transaksi &amp; Keuangan</h1>
+                        <p class="sub">Rekapitulasi omzet berkala jasa tugas sekolah SMA/SMK &amp; kuliah semester 1-2,
+                            pembagian bagi hasil (Admin 35%, Karyawan 55%, Influencer 10%), performa arus kas, dan unduh dokumen
+                            audit resmi.</p>
+                    </div>
+
+                    <div class="du-actions" data-actions></div>
+                </div>
+
+                <div data-live>
+                    <p style="padding:24px;color:#6b6f7e">Memuat data…</p>
+                </div>
+            </main>
+            <main data-page="testimoni" hidden>
+                <div class="du-head">
+                    <div class="du-title" style="max-width:540px">
+                        <div class="du-eyebrow">Kualitas Layanan <span class="sep">/</span> <b>Review &amp; Reputasi</b>
+                        </div>
+                        <h1>Data Testimoni &amp; Rating</h1>
+                        <p class="sub">Kelola ulasan siswa SMA/SMK &amp; mahasiswa semester 1-2, penilaian kepuasan
+                            tugas (Makalah, PPT, Terjemahan, Artikel, Perapian File), kurasi testimoni untuk ditampilkan
+                            di Landing Page publik, dan tanggapan admin.</p>
+                    </div>
+
+                    <div class="du-actions" data-actions></div>
+                </div>
+
+                <div data-live>
+                    <p style="padding:24px;color:#6b6f7e">Memuat data…</p>
+                </div>
+            </main>
+            <main data-page="staff" hidden>
+                <div data-live></div>
+            </main>
+        </div>
+    </div>
+
+    <!-- ===== Modal Konfirmasi Keluar Akun (dibuka dari dashboard) ===== -->
+    <div class="lo-backdrop" id="logoutModal" hidden>
+        <div class="lo-modal" role="dialog" aria-modal="true" aria-labelledby="lo-title" aria-describedby="lo-desc">
+            <div class="lo-head">
+                <div class="lo-ico"><svg viewBox="0 0 24 24" aria-hidden="true">
+                        <use href="#logout" />
+                    </svg></div>
+                <div>
+                    <h2 id="lo-title">Konfirmasi Keluar Akun Admin</h2>
+                    <p id="lo-desc">Apakah Anda yakin ingin keluar dari Command Center Admin EduService? Sesi aktif Anda
+                        akan diakhiri untuk keamanan data sistem.</p>
+                </div>
+            </div>
+            <div class="lo-info">
+                <div class="lo-user">
+                    <div class="lo-av"><svg viewBox="0 0 24 24" aria-hidden="true">
+                            <use href="#user" />
+                        </svg></div>
+                    <div class="lo-who"><b>Admin Utama</b><span>Superadministrator</span></div>
+                    <span class="lo-secure"><svg viewBox="0 0 24 24" aria-hidden="true">
+                            <use href="#lock" />
+                        </svg>Sesi Aman</span>
+                </div>
+                <div class="lo-row"><span class="srv"><i></i>Server Siaga 99.98%</span><span class="saved">Data
+                        Tersimpan</span></div>
+                <p class="lo-note">Perubahan data terakhir telah tersimpan otomatis ke database.</p>
+            </div>
+            <div class="lo-actions">
+                <button type="button" class="lo-btn lo-cancel" id="loCancel">Batal</button>
+                <button type="button" class="lo-btn lo-confirm" id="loConfirm"><svg viewBox="0 0 24 24"
+                        aria-hidden="true">
+                        <use href="#logout" />
+                    </svg>Ya, Keluar Akun</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+    <script src="js/script.js"></script>
+</body>
+
+</html>
